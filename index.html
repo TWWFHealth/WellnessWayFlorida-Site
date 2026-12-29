@@ -114,17 +114,19 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
   </dl>
 </section>
 <style>
-.learn{padding:clamp(28px,4vw,52px) max(5vw,18px) clamp(18px,2.4vw,28px)}
+.learn{padding:18px max(5vw,18px) 14px}
 .learn h2{margin:0;font:600 clamp(30px,4vw,42px)/1.08 Lora,Georgia,serif}
 .learn p{margin:10px 0 0;font-size:18px;max-width:78ch}
 /* The two halves make one picture, so there is no gap between them. */
-.pair{display:grid;grid-template-columns:1fr 1fr;padding:clamp(10px,1.2vw,16px);background:var(--green)}
+.pair{display:grid;grid-template-columns:1fr 1fr;width:min(100% - 40px,700px);margin:0 auto 14px;padding:8px;background:var(--green)}
 .pair img{display:block;width:100%;height:auto}
-@media(max-width:560px){.pair{grid-template-columns:1fr}}
+@media(max-width:560px){.pair{grid-template-columns:1fr;width:min(100% - 40px,270px);margin-left:max(5vw,18px)}}
+/* On a computer the words sit beside the picture, so there is little empty gray. */
+@media(min-width:900px){#testing{display:grid;grid-template-columns:minmax(330px,1fr) minmax(0,700px);gap:clamp(24px,4vw,56px);align-items:center;padding:14px max(5vw,18px)}#testing .learn{padding:0}#testing .pair{width:100%;margin:0}}
 </style>
 <section id="testing">
   <div class="learn">
-    <h2>We don’t guess, we test</h2>
+    <h2>We don’t guess<br>We test</h2>
     <p>Always tired? Stomach trouble, headaches, skin flare-ups or achy joints? Lab testing can look into food allergies, hormones, thyroid, vitamin levels and inflammation. Call the clinic nearest you to ask about it.</p>
   </div>
   <div class="pair">
