@@ -1,17 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Wellness Way Florida</title>
-  <style>
-    body { font-family: Arial, sans-serif; text-align: center; padding: 80px 20px; color: #24352b; background: #f5f8f4; }
-    h1 { font-size: 2.2rem; }
-    p { font-size: 1.2rem; }
-  </style>
+<meta charset="utf-8">
+<title>The Wellness Way Florida</title>
+<meta name="claude:search" content="A one-page website for The Wellness Way Florida, shown while the full site is being built. Visitors flip through a row of clinic photos with arrows, a swipe or the keyboard. Charcoal and green, with the puzzle-piece logo. Also called a landing page, placeholder or coming-soon page.">
+<meta name="description" content="The Wellness Way Florida. Take a look around the clinic while we build our new website.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Brand colors, taken from the clinic's own graphics */
+:root{--char:#3e3936;--deep:#2b2725;--green:#74bf44;--white:#fff}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(fonts/nunito-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color-scheme:dark;background:var(--char);color:var(--white);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+header,.intro,.bar,footer{padding-inline:max(5vw,18px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <h1>The Wellness Way Florida</h1>
-  <p>Our new website is on its way!</p>
+
+<style>
+header{padding-top:26px}
+header img{display:block;width:min(235px,58vw);height:auto}
+.intro{padding-block:clamp(26px,4vw,48px) clamp(22px,3vw,36px)}
+h1{margin:0;font:500 clamp(34px,5.4vw,52px)/1.06 Jost,Futura,sans-serif;max-width:17ch;text-wrap:balance}
+@media(min-width:900px){header{position:absolute;right:0;padding-top:44px}header img{width:290px}}
+.intro p{margin:14px 0 0;max-width:46ch;font-size:18px}
+</style>
+<header><img src="images/logo-dark.jpg" width="507" height="188" alt="The Wellness Way"></header>
+<main>
+<div class="intro">
+  <h1>Welcome to The Wellness Way Florida</h1>
+  <p>Our new website is on its way. Until then, take a look around the clinic.</p>
+</div>
+
+<style>
+.strip{background:var(--green);padding-block:clamp(16px,2.2vw,28px)}
+.photos{display:flex;gap:clamp(10px,1.4vw,18px);margin:0;padding:0 max(5vw,18px);list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,18px);scroll-behavior:smooth;scrollbar-width:none}
+.photos::-webkit-scrollbar{display:none}
+.photos:focus-visible{outline:3px solid var(--white);outline-offset:-5px}
+.photos li{flex:none;scroll-snap-align:start}
+.photos img{display:block;height:clamp(340px,50vh,480px);width:auto;max-width:86vw;object-fit:cover;background:var(--deep)}
+.bar{display:flex;align-items:center;gap:10px;padding-block:16px}
+.bar p{margin:0;flex:1;font-size:16px}
+button{width:48px;height:48px;border:2px solid var(--white);border-radius:50%;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+button:hover{background:var(--green);border-color:var(--green);color:var(--deep)}
+button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section aria-label="Clinic photos">
+  <div class="strip">
+    <!-- To add a photo: put the file in images/, copy one <li> line, then change the file name and alt text. The alt text is also the caption. -->
+    <ul class="photos" id="photos" tabindex="0">
+      <li><img src="images/grand-opening.jpg" width="880" height="1300" style="object-position:50% 45%" alt="Grand opening day"></li>
+      <li><img src="images/front-desk.jpg" width="538" height="430" style="object-position:12% 50%" alt="The front desk"></li>
+      <li><img src="images/dr-morgan.jpg" width="526" height="701" alt="Dr. Morgan"></li>
+      <li><img src="images/treatment-room.jpg" width="636" height="1190" alt="A treatment room"></li>
+      <li><img src="images/opening-team.jpg" width="960" height="1100" style="object-position:40% 50%" alt="Outside the clinic on grand opening day"></li>
+      <li><img src="images/opening-guest.jpg" width="937" height="1200" style="object-position:50% 50%" alt="Celebrating the grand opening"></li>
+      <li><img src="images/opening-group.jpg" width="1382" height="725" style="object-position:45% 50%" alt="The grand opening crowd"></li>
+    </ul>
+  </div>
+  <div class="bar">
+    <p id="caption" aria-live="polite">Grand opening day</p>
+    <button id="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+</main>
+
+<style>footer{margin-top:auto;padding-block:20px;background:var(--deep);font-size:15px}</style>
+<footer>The Wellness Way Florida</footer>
+
+<script>
+{
+  const row = document.getElementById('photos');
+  const items = [...row.children];
+  const caption = document.getElementById('caption');
+  let now = 0;
+  const label = () => { caption.textContent = items[now].querySelector('img').alt; };
+  // Go to a photo. Past the last one it starts again at the first.
+  const go = n => {
+    now = (n + items.length) % items.length;
+    const pad = parseFloat(getComputedStyle(row).paddingLeft);
+    row.scrollTo({ left: items[now].offsetLeft - row.offsetLeft - pad });
+    label();
+    hold = Date.now() + 900;
+  };
+  let hold = 0, timer;
+  document.getElementById('prev').addEventListener('click', () => go(now - 1));
+  document.getElementById('next').addEventListener('click', () => go(now + 1));
+  row.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(now + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(now - 1); }
+  });
+  // After a swipe, show the caption of the photo at the left edge.
+  row.addEventListener('scroll', () => {
+    if (Date.now() < hold) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const edge = row.getBoundingClientRect().left + parseFloat(getComputedStyle(row).paddingLeft);
+      const gap = i => Math.abs(items[i].getBoundingClientRect().left - edge);
+      now = items.reduce((best, _, i) => gap(i) < gap(best) ? i : best, 0);
+      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 2 && row.scrollLeft > 0) now = items.length - 1;
+      label();
+    }, 120);
+  });
+}
+</script>
 </body>
 </html>
