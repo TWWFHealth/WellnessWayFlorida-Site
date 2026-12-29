@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>The Wellness Way Florida</title>
-<meta name="claude:search" content="A one-page website for The Wellness Way Florida, shown while the full site is being built. It lists six services and gives the addresses and phone numbers of two clinics, with directions, email, and Facebook and TikTok links. Visitors flip through a row of clinic photos with arrows, a swipe or the keyboard. Wall gray, white and green, with the puzzle-piece logo. Also called a landing page, placeholder or coming-soon page.">
+<meta name="claude:search" content="A one-page website for The Wellness Way Florida, shown while the full site is being built. It lists six services, explains lab testing and gives the addresses and phone numbers of two clinics, with directions, email, and Facebook and TikTok links. Visitors flip through a row of clinic photos with arrows, a swipe or the keyboard. Wall gray, white and green, with the puzzle-piece logo. Also called a landing page, placeholder or coming-soon page.">
 <meta name="description" content="Chiropractic services, holistic health care, lab testing and natural supplements in Lake Mary and Ormond Beach, Florida.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 /* Green from the clinic's graphics, wall gray sampled from the office wall in the photos */
 :root{--wall:#b5b6b9;--deep:#2b2c2e;--green:#74bf44;--white:#fff}
-@font-face{font-family:Jost;src:url(fonts/jost-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Nunito Sans";src:url(fonts/nunito-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@font-face{font-family:Lora;src:url(fonts/lora-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;color-scheme:light;background:var(--wall);color:#1b1c1d;font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color-scheme:light;background:var(--wall);color:#1b1c1d;font:17px/1.55 Lora,Georgia,serif;overflow-x:clip}
 header,.intro,footer{padding-inline:max(5vw,18px)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -23,8 +22,8 @@ header,.intro,footer{padding-inline:max(5vw,18px)}
 header{background:var(--white);padding-block:16px}
 header img{display:block;width:min(230px,56vw);height:auto}
 .intro{padding-block:clamp(26px,4vw,48px) clamp(22px,3vw,36px)}
-h1{margin:0;font:500 clamp(34px,5.4vw,52px)/1.06 Jost,Futura,sans-serif;text-wrap:balance}
-@media(min-width:561px){h1{font-size:min(5.1vw,52px);white-space:nowrap}}
+h1{margin:0;font:600 clamp(34px,5.4vw,52px)/1.06 Lora,Georgia,serif;text-wrap:balance}
+@media(min-width:561px){h1{font-size:min(4.9vw,52px);white-space:nowrap}}
 .intro p{margin:14px 0 0;max-width:72ch;font-size:18px}
 </style>
 <header><img src="images/logo.jpg" width="650" height="248" alt="The Wellness Way"></header>
@@ -48,8 +47,8 @@ h1{margin:0;font:500 clamp(34px,5.4vw,52px)/1.06 Jost,Futura,sans-serif;text-wra
   .photos img{object-fit:contain}
 }
 button{position:absolute;top:50%;translate:0 -50%;width:54px;height:54px;border:2px solid var(--white);border-radius:50%;background:var(--deep);color:var(--white);cursor:pointer;display:grid;place-items:center}
-#prev{left:calc(var(--edge) + 10px)}
-#next{right:calc(var(--edge) + 10px)}
+.prev{left:calc(var(--edge) + 10px)}
+.next{right:calc(var(--edge) + 10px)}
 @media(hover:hover){button:hover{background:var(--green);color:#000}}
 button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -57,7 +56,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 <section aria-label="Clinic photos">
   <div class="strip">
     <!-- Each <li> is one full view on a computer. On a phone every photo is its own view. flex-grow is the photo's width divided by its height, so whole photos fill the row. -->
-    <ul class="photos" id="photos" tabindex="0">
+    <ul class="photos" tabindex="0" aria-label="Clinic photos">
       <li>
         <span style="flex-grow:0.696"><img src="images/at-front-desk.jpg" width="916" height="1317" alt="A warm welcome at the front desk"></span>
         <span style="flex-grow:1.587"><img src="images/reception.jpg" width="1428" height="900" alt="The reception area"></span>
@@ -78,23 +77,23 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
         <span style="flex-grow:1.906"><img src="images/opening-group.jpg" width="1382" height="725" alt="The grand opening crowd" loading="lazy"></span>
       </li>
     </ul>
-    <button id="prev" aria-label="Previous photos"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button id="next" aria-label="Next photos"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="prev" aria-label="Previous photos"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="next" aria-label="Next photos"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </section>
 
 <style>
 .offer{background:var(--white);color:var(--deep);padding:clamp(34px,5vw,68px) max(5vw,18px);display:grid;grid-template-columns:minmax(0,1fr);gap:24px clamp(32px,6vw,90px)}
-.offer h2{margin:0;font:500 clamp(30px,4vw,42px)/1.08 Jost,Futura,sans-serif}
+.offer h2{margin:0;font:600 clamp(30px,4vw,42px)/1.08 Lora,Georgia,serif}
 .offer .lead{margin:12px 0 22px;font-size:18px;max-width:36ch}
 .calls{display:grid;gap:10px;width:max-content;max-width:100%;text-align:center}
-.call{display:inline-block;border-radius:16px;padding:8px 16px;background:var(--green);color:var(--deep);font-weight:800;text-decoration:none;border:3px solid #000}
+.call{display:inline-block;border-radius:16px;padding:8px 16px;background:var(--green);color:var(--deep);font-weight:700;text-decoration:none;border:3px solid #000}
 .call:hover{background:var(--deep);color:var(--white)}
 .call:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 .offer dl{margin:0}
 .offer dl div{padding:16px 0;border-top:2px solid #d9dadc}
 .offer dl div:first-child{border-top:0;padding-top:0}
-.offer dt{font:500 23px/1.2 Jost,Futura,sans-serif}
+.offer dt{font:600 23px/1.2 Lora,Georgia,serif}
 .offer dd{margin:4px 0 0;max-width:58ch}
 @media(min-width:800px){.offer{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
 </style>
@@ -108,18 +107,37 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
   <dl>
     <div><dt>Chiropractic services</dt><dd>Hands-on adjustments for your spine and joints.</dd></div>
     <div><dt>Holistic health care</dt><dd>Care that looks at your whole body and daily habits, not one symptom at a time.</dd></div>
-    <div><dt>Customized lab testing</dt><dd>Tests chosen for you, with someone to walk you through the results.</dd></div>
-    <div><dt>Softwave therapy</dt><dd>Sound waves applied to the area being treated, with no surgery or needles.</dd></div>
+    <div><dt>Customized lab testing</dt><dd>Tests for things like food allergies, hormones, thyroid, vitamin levels and inflammation. We walk you through the results.</dd></div>
+    <div><dt>Softwave therapy</dt><dd>Sound waves applied to the area being treated, with no surgery or needles. People use it for joint pain, neuropathy, post-surgical healing and similar needs.</dd></div>
     <div><dt>Infrared sauna</dt><dd>Gentle, steady heat in a quiet space.</dd></div>
     <div><dt>Natural supplements and nutrition</dt><dd>Vitamins, herbs and guidance on food. Wellness Way supplements are available at the clinic.</dd></div>
   </dl>
+</section>
+<style>
+.learn{padding:clamp(28px,4vw,52px) max(5vw,18px) clamp(18px,2.4vw,28px)}
+.learn h2{margin:0;font:600 clamp(30px,4vw,42px)/1.08 Lora,Georgia,serif}
+.learn p{margin:10px 0 0;font-size:18px;max-width:78ch}
+/* The two halves make one picture, so there is no gap between them. */
+.pair{display:grid;grid-template-columns:1fr 1fr;padding:clamp(10px,1.2vw,16px);background:var(--green)}
+.pair img{display:block;width:100%;height:auto}
+@media(max-width:560px){.pair{grid-template-columns:1fr}}
+</style>
+<section id="testing">
+  <div class="learn">
+    <h2>We don’t guess, we test</h2>
+    <p>Always tired? Stomach trouble, headaches, skin flare-ups or achy joints? Lab testing can look into food allergies, hormones, thyroid, vitamin levels and inflammation. Call the clinic nearest you to ask about it.</p>
+  </div>
+  <div class="pair">
+    <img src="images/test-1.jpg" width="1200" height="1200" loading="lazy" alt="You won’t know which foods cause inflammation for you unless you test. One of the simplest tests is a food allergy test, a simple blood test. We use a laboratory like ImmunoLabs, which provides a thorough presentation of results.">
+    <img src="images/test-2.jpg" width="1200" height="1200" loading="lazy" alt="We know each person has a unique biochemistry and needs to be tested properly.">
+  </div>
 </section>
 </main>
 
 <style>
 footer{margin-top:auto;padding-block:clamp(28px,3.4vw,46px);background:var(--deep);color:var(--white)}
-footer h2{margin:0 0 18px;font:500 clamp(28px,3.4vw,36px)/1.15 Jost,Futura,sans-serif}
-footer h3{margin:0 0 4px;font:500 24px/1.2 Jost,Futura,sans-serif}
+footer h2{margin:0 0 18px;font:600 clamp(28px,3.4vw,36px)/1.15 Lora,Georgia,serif}
+footer h3{margin:0 0 4px;font:600 24px/1.2 Lora,Georgia,serif}
 .places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px clamp(24px,4vw,56px)}
 .place{display:grid;grid-template-rows:auto auto auto auto 1fr;grid-row:span 1;align-content:start}
 footer address{font-style:normal;font-size:18px}
@@ -207,8 +225,8 @@ if (/(thewellnesswayflorida\.com|\.workers\.dev)$/.test(location.hostname)) {
     icon.replaceWith(map);
   }
 }
-{
-  const row = document.getElementById('photos');
+for (const strip of document.querySelectorAll('.strip')) {
+  const row = strip.querySelector('.photos');
   // One step is one full view plus the gap. Past the last view it starts again.
   const go = dir => {
     const css = getComputedStyle(row);
@@ -217,8 +235,8 @@ if (/(thewellnesswayflorida\.com|\.workers\.dev)$/.test(location.hostname)) {
     const next = (Math.round(row.scrollLeft / step) + dir + views) % views;
     row.scrollTo({ left: next * step });
   };
-  document.getElementById('prev').addEventListener('click', () => go(-1));
-  document.getElementById('next').addEventListener('click', () => go(1));
+  strip.querySelector('.prev').addEventListener('click', () => go(-1));
+  strip.querySelector('.next').addEventListener('click', () => go(1));
   row.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
