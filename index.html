@@ -105,8 +105,9 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 footer{margin-top:auto;padding-block:clamp(24px,3vw,36px);background:var(--deep)}
 footer{display:flex;flex-wrap:wrap;align-items:center;gap:18px clamp(28px,7vw,90px)}
 .social{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 0;font-size:18px}
-footer .social a{padding:9px 18px;border:2px solid var(--green);color:var(--white);text-decoration:none}
-footer .social a:hover{background:var(--green);color:var(--deep)}
+footer .social a{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border:2px solid var(--green);color:var(--white);text-decoration:none}
+@media(max-width:600px){.social span{flex:0 0 100%}}
+footer .social a:hover{background:#4b4541}
 footer .map{display:grid;justify-items:center;gap:6px;padding:0}
 .map svg{width:132px;height:132px;stroke:none}
 /* On the real website the live Google map takes the icon's place, in this frame. */
@@ -123,9 +124,9 @@ footer a:focus-visible{outline:3px solid var(--white);outline-offset:3px}
   <a href="tel:+14074401436">(407) 440-1436</a><br>
   <a href="mailto:lakemary@thewellnessway.com">lakemary@thewellnessway.com</a><br>
   <a href="https://www.google.com/maps/dir/?api=1&amp;destination=580+Rinehart+Rd+Suite+100+Lake+Mary+FL+32746">Get directions</a>
-  <p class="social">Follow us
-    <a href="https://www.facebook.com/profile.php?id=100086223614656">Facebook</a>
-    <a href="https://www.tiktok.com/@twwlakemary">TikTok</a>
+  <p class="social"><span>Follow us</span>
+    <a href="https://www.facebook.com/profile.php?id=100086223614656"><img src="images/icon-facebook.svg" width="22" height="22" alt="">Facebook</a>
+    <a href="https://www.tiktok.com/@twwlakemary"><img src="images/icon-tiktok.svg" width="22" height="22" alt="">TikTok</a>
   </p>
   </div>
   <!-- Drawn map icon. On the real website the script below swaps it for a live Google map. -->
