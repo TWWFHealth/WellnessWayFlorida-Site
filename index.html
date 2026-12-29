@@ -155,6 +155,11 @@ footer .map{display:grid;justify-items:center;justify-self:start;align-content:s
 footer .social a{display:inline-flex;border-radius:16px;align-items:center;gap:10px;padding:9px 18px;background:var(--white);color:#000;text-decoration:none}
 @media(max-width:900px){.contact{align-items:start}.contact>p:first-child{padding-top:2px}.social span{flex:0 0 100%}}
 footer .social a:hover{background:#dfe0e2}
+.privacy{margin-top:26px;border-top:1px solid #5b5d61;padding-top:14px}
+.privacy summary{width:max-content;padding:6px 0;font-weight:700;cursor:pointer}
+.privacy summary:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+.privacy p{max-width:72ch;margin-top:12px}
+.privacy a{padding-block:0;display:inline}
 </style>
 <footer id="visit">
   <h2>Visit or call us</h2>
@@ -213,6 +218,15 @@ footer .social a:hover{background:#dfe0e2}
     <a href="https://www.tiktok.com/@twwlakemary"><img src="images/icon-tiktok.svg" width="22" height="22" alt="">TikTok</a>
   </p>
   </div>
+  <details class="privacy" id="privacy">
+    <summary>Privacy Policy</summary>
+    <p>This website doesn’t ask you for any personal information. It has no forms, accounts, payments or ads, and it doesn’t set cookies of its own.</p>
+    <p>Two outside companies help run it. Cloudflare delivers the pages, and Google supplies the maps. Like most web services, they receive basic technical details when a page loads, such as your internet address and browser type, and Google may set its own cookies. Their own privacy policies cover what they do with that: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and <a href="https://policies.google.com/privacy">Google</a>.</p>
+    <p>Links to Facebook, TikTok and Google Maps take you to those companies’ sites, which have their own rules.</p>
+    <p>If you call or email us, we receive whatever you choose to share. Email isn’t the safest way to send private health details, so please call us about those.</p>
+    <p>Questions about this policy? Email <a href="mailto:lakemary@thewellnessway.com">lakemary@thewellnessway.com</a> or call either clinic.</p>
+    <p>Last updated December 29, 2026</p>
+  </details>
 </footer>
 
 <script>
