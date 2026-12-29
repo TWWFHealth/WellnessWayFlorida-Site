@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>The Wellness Way Florida</title>
-<meta name="claude:search" content="A one-page website for The Wellness Way Florida, shown while the full site is being built. Visitors flip through a row of clinic photos with arrows, a swipe or the keyboard. Charcoal and green, with the puzzle-piece logo. Also called a landing page, placeholder or coming-soon page.">
-<meta name="description" content="The Wellness Way Florida. Take a look around the clinic while we build our new website.">
+<meta name="claude:search" content="A one-page website for The Wellness Way Florida, shown while the full site is being built. It lists six services and gives the clinic address, phone number and email with a directions link. Visitors flip through a row of clinic photos with arrows, a swipe or the keyboard. Charcoal and green, with the puzzle-piece logo. Also called a landing page, placeholder or coming-soon page.">
+<meta name="description" content="Chiropractic services, holistic health care, lab testing and natural supplements in Lake Mary, Florida.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 /* Brand colors, taken from the clinic's own graphics */
@@ -31,21 +31,23 @@ h1{margin:0;font:500 clamp(34px,5.4vw,52px)/1.06 Jost,Futura,sans-serif;max-widt
 <main>
 <div class="intro">
   <h1>Welcome to The Wellness Way Florida</h1>
-  <p>Our new website is on its way. Until then, take a look around the clinic.</p>
+  <p>Chiropractic and holistic health care in Lake Mary, Florida. Our full website is on its way. Until then, here’s what we do and a look around the clinic.</p>
 </div>
 
 <style>
-.strip{background:var(--green);padding-block:clamp(16px,2.2vw,28px)}
-.photos{display:flex;gap:clamp(10px,1.4vw,18px);margin:0;padding:0 max(5vw,18px);list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,18px);scroll-behavior:smooth;scrollbar-width:none}
+.strip{--edge:clamp(10px,1.2vw,16px);position:relative;background:var(--green);padding-block:var(--edge)}
+.photos{display:flex;gap:var(--edge);margin:0;padding:0 var(--edge);list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);scroll-behavior:smooth;scrollbar-width:none}
 .photos::-webkit-scrollbar{display:none}
 .photos:focus-visible{outline:3px solid var(--white);outline-offset:-5px}
 .photos li{flex:none;scroll-snap-align:start}
 .photos img{display:block;height:clamp(340px,50vh,480px);width:auto;max-width:86vw;object-fit:cover;background:var(--deep)}
 .bar{display:flex;align-items:center;gap:10px;padding-block:16px}
 .bar p{margin:0;flex:1;font-size:16px}
-button{width:48px;height:48px;border:2px solid var(--white);border-radius:50%;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
-button:hover{background:var(--green);border-color:var(--green);color:var(--deep)}
-button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+button{position:absolute;top:50%;translate:0 -50%;width:54px;height:54px;border:2px solid var(--white);border-radius:50%;background:var(--deep);color:var(--white);cursor:pointer;display:grid;place-items:center}
+#prev{left:calc(var(--edge) + 10px)}
+#next{right:calc(var(--edge) + 10px)}
+button:hover{background:var(--white);color:var(--deep)}
+button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <section aria-label="Clinic photos">
@@ -60,19 +62,95 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
       <li><img src="images/opening-guest.jpg" width="937" height="1200" style="object-position:50% 50%" alt="Celebrating the grand opening"></li>
       <li><img src="images/opening-group.jpg" width="1382" height="725" style="object-position:45% 50%" alt="The grand opening crowd"></li>
     </ul>
-  </div>
-  <div class="bar">
-    <p id="caption" aria-live="polite">Grand opening day</p>
     <button id="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button id="next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
+  <div class="bar">
+    <p id="caption" aria-live="polite">Grand opening day</p>
+  </div>
+</section>
+
+<style>
+.offer{background:var(--white);color:var(--deep);padding:clamp(34px,5vw,68px) max(5vw,18px);display:grid;grid-template-columns:minmax(0,1fr);gap:24px clamp(32px,6vw,90px)}
+.offer h2{margin:0;font:500 clamp(30px,4vw,42px)/1.08 Jost,Futura,sans-serif}
+.offer .lead{margin:12px 0 22px;font-size:18px;max-width:36ch}
+.call{display:inline-block;padding:13px 24px;background:var(--green);color:var(--deep);font-weight:800;text-decoration:none}
+.call:hover{background:var(--deep);color:var(--white)}
+.call:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.offer dl{margin:0}
+.offer dl div{padding:16px 0;border-top:2px solid #dcd9d5}
+.offer dl div:first-child{border-top:0;padding-top:0}
+.offer dt{font:500 23px/1.2 Jost,Futura,sans-serif}
+.offer dd{margin:4px 0 0;max-width:58ch}
+@media(min-width:800px){.offer{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+</style>
+<section class="offer" id="services">
+  <div>
+    <h2>What we offer</h2>
+    <p class="lead">Chiropractic services and holistic health care. We look at the whole person, then build a plan around you.</p>
+    <a class="call" href="tel:+14074401436">Call (407) 440-1436</a>
+  </div>
+  <dl>
+    <div><dt>Chiropractic services</dt><dd>Hands-on adjustments for your spine and joints.</dd></div>
+    <div><dt>Holistic health care</dt><dd>Care that looks at your whole body and daily habits, not one symptom at a time.</dd></div>
+    <div><dt>Customized lab testing</dt><dd>Tests chosen for you, with someone to walk you through the results.</dd></div>
+    <div><dt>Softwave therapy</dt><dd>Sound waves applied to the area being treated, with no surgery or needles.</dd></div>
+    <div><dt>Infrared sauna</dt><dd>Gentle, steady heat in a quiet space.</dd></div>
+    <div><dt>Natural supplements and nutrition</dt><dd>Vitamins, herbs and guidance on food. Wellness Way supplements are available at the clinic.</dd></div>
+  </dl>
 </section>
 </main>
 
-<style>footer{margin-top:auto;padding-block:20px;background:var(--deep);font-size:15px}</style>
-<footer>The Wellness Way Florida</footer>
+<style>
+footer{margin-top:auto;padding-block:clamp(24px,3vw,36px);background:var(--deep)}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:18px clamp(28px,7vw,90px)}
+footer .map{display:grid;justify-items:center;gap:6px;padding:0}
+.map svg{width:132px;height:132px;stroke:none}
+/* On the real website the live Google map takes the icon's place, in this frame. */
+.livemap{flex:1 1 420px;width:100%;height:clamp(280px,38vw,400px);border:6px solid var(--white)}
+footer h2{margin:0 0 6px;font:500 26px/1.15 Jost,Futura,sans-serif}
+footer address{font-style:normal;font-size:18px}
+footer a{display:inline-block;padding-block:10px;color:var(--green);font-weight:700;text-underline-offset:4px}
+footer a:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+</style>
+<footer id="visit">
+  <div>
+  <h2>Visit or call us</h2>
+  <address>580 Rinehart Rd, Suite 100<br>Lake Mary, FL 32746</address>
+  <a href="tel:+14074401436">(407) 440-1436</a><br>
+  <a href="mailto:lakemary@thewellnessway.com">lakemary@thewellnessway.com</a><br>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=580+Rinehart+Rd+Suite+100+Lake+Mary+FL+32746">Get directions</a>
+  </div>
+  <!-- Drawn map icon. On the real website the script below swaps it for a live Google map. -->
+  <a class="map" id="map" href="https://www.google.com/maps/search/?api=1&amp;query=580+Rinehart+Rd+Suite+100+Lake+Mary+FL+32746">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <clipPath id="disc"><circle cx="60" cy="60" r="57"/></clipPath>
+      <g clip-path="url(#disc)">
+        <path fill="#eceae4" d="M0 0h120v120H0z"/>
+        <path fill="#bfe3b4" d="M0 0h46l-6 40L0 48z"/>
+        <path fill="#a5d3ee" d="M76 120c-4-18 8-30 24-30s14-8 20-10v40z"/>
+        <g fill="none" stroke="#fff" stroke-width="6"><path d="M-4 54l128-22M34 124L50-4M-4 92l74-10 30-86"/></g>
+        <path fill="none" stroke="#f7cf5e" stroke-width="9" d="M-4 116C40 96 78 74 124 62"/>
+      </g>
+      <ellipse cx="60" cy="79" rx="9" ry="3" fill="#000" opacity=".25"/>
+      <path fill="#e5392f" d="M60 79C55 66 42 58 42 43a18 18 0 0 1 36 0c0 15-13 23-18 36z"/>
+      <circle cx="60" cy="43" r="7" fill="#fff"/>
+      <circle cx="60" cy="60" r="57" fill="none" stroke="#fff" stroke-width="5"/>
+    </svg>
+    Open the map
+  </a>
+</footer>
 
 <script>
+// Live Google map, only on the real website.
+if (/(thewellnesswayflorida\.com|\.workers\.dev)$/.test(location.hostname)) {
+  const map = document.createElement('iframe');
+  map.title = 'Map showing The Wellness Way in Lake Mary';
+  map.className = 'livemap';
+  map.loading = 'lazy';
+  map.src = 'https://www.google.com/maps?q=580+Rinehart+Rd+Suite+100,+Lake+Mary,+FL+32746&z=15&output=embed';
+  document.getElementById('map').replaceWith(map);
+}
 {
   const row = document.getElementById('photos');
   const items = [...row.children];
