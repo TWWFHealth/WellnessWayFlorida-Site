@@ -110,6 +110,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 .offer dd{margin:4px 0 0;max-width:58ch}
 /* On a phone the call buttons come after the services. On a computer they sit under the heading, beside the list. */
 @media(min-width:800px){.offer{grid-template:auto 1fr/minmax(0,2fr) minmax(0,3fr);row-gap:0}.offer dl{grid-area:1/2/3/3}.offer .calls{grid-area:2/1;align-self:start}}
+@media(max-width:799px){.offer{row-gap:18px}.offer .lead{margin-bottom:0}.offer dl div:last-child{padding-bottom:0}}
 </style>
 <section class="offer" id="services">
   <div>
