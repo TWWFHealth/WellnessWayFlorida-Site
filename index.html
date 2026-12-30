@@ -98,7 +98,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 <style>
 .offer{background:var(--white);color:var(--deep);padding:clamp(34px,5vw,68px) max(5vw,18px);display:grid;grid-template-columns:minmax(0,1fr);gap:24px clamp(32px,6vw,90px)}
 .offer h2{margin:0;font:600 clamp(30px,4vw,42px)/1.08 Lora,Georgia,serif}
-.offer .lead{margin:12px 0 22px;font-size:18px;max-width:36ch}
+.offer .lead{margin:12px 0 26px;font-size:18px;text-wrap:pretty}
 .calls{display:grid;gap:10px;width:max-content;max-width:100%;text-align:center}
 .call{display:inline-block;border-radius:16px;padding:8px 16px;background:var(--green);color:var(--deep);font-weight:700;text-decoration:none;border:3px solid #000}
 .call:hover{background:var(--deep);color:var(--white)}
@@ -108,10 +108,9 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 .offer dl div:first-child{border-top:0;padding-top:0}
 .offer dt{font:600 23px/1.2 Lora,Georgia,serif}
 .offer dd{margin:4px 0 0;max-width:58ch}
-.callback{margin-top:28px;max-width:520px}
-.callback h3{margin:0;font:600 26px/1.2 Lora,Georgia,serif}
-.callback p{margin:6px 0 14px}
-.callback form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px 14px}
+.callback p{margin:12px 0 20px;font-size:18px;text-wrap:pretty}
+.callback .actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 14px}
+.callback form{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
 .callback label{display:grid;gap:5px;align-content:start;font-weight:700}
 .callback .wide{grid-column:1/-1}
 .callback input,.callback select,.callback textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid #6b6d71;border-radius:10px;background:var(--white);color:#1b1c1d;font:400 17px/1.4 Lora,Georgia,serif}
@@ -122,15 +121,14 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 /* The plain button style above is for the round photo arrows, so this one puts its own shape back. */
 .callback .send{position:static;translate:none;display:block;width:max-content;height:auto;font:700 18px/1.55 Lora,Georgia,serif;border:3px solid #000;border-radius:16px;padding:8px 22px;background:var(--green);color:var(--deep)}
 .callback .send:hover{background:var(--deep);color:var(--white)}
-/* On a phone the call buttons and form come after the services. On a computer they sit under the heading, beside the list. */
-@media(min-width:800px){.offer{grid-template:auto 1fr/minmax(0,2fr) minmax(0,3fr);row-gap:0}.offer dl{grid-area:1/2/3/3}.offer .reach{grid-area:2/1;align-self:start}}
-@media(max-width:799px){.offer{row-gap:18px}.offer .lead{margin-bottom:0}.offer dl div:last-child{padding-bottom:0}}
+/* On a computer the services are on the left and the call back form is on the right. On a phone the form comes after the services. */
+@media(min-width:800px){.offer{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:799px){.offer{row-gap:34px}.offer dl div:last-child{padding-bottom:0}}
 </style>
 <section class="offer" id="services">
   <div>
     <h2>What our team offers</h2>
     <p class="lead">Chiropractic services and holistic health care. We look at the whole person, then build a plan around you.</p>
-  </div>
   <dl>
     <div><dt>Chiropractic services</dt><dd>Hands-on adjustments for your spine and joints.</dd></div>
     <div><dt>Holistic health care</dt><dd>Care that looks at your whole body and daily habits, not one symptom at a time.</dd></div>
@@ -139,12 +137,10 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
     <div><dt>Infrared sauna</dt><dd>Gentle, steady heat in a quiet space.</dd></div>
     <div><dt>Natural supplements and nutrition</dt><dd>Vitamins, herbs and guidance on food. Wellness Way supplements are available at the clinic.</dd></div>
   </dl>
-  <div class="reach">
-    <div class="calls"><a class="call" href="tel:+14074401436">Lake Mary (407) 440-1436</a>
-    <a class="call" href="tel:+13862677274">Ormond Beach (386) 267-7274</a></div>
+  </div>
     <!-- Web3Forms emails each note to the clinic, then sends the visitor to the thank-you page. -->
     <div class="callback" id="callback">
-      <h3>Request a call back</h3>
+      <h2>Request a call back</h2>
       <p>Clinic closed, or can’t call right now? Leave your number and we’ll call you back the next business day.</p>
   <form action="https://api.web3forms.com/submit" method="POST">
     <input type="hidden" name="access_key" value="da3e06d7-cc00-4170-a6a4-a84dd06593d7">
@@ -158,10 +154,11 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
     <label>Which clinic?<select name="clinic" required><option value="">Choose one</option><option>Lake Mary</option><option>Ormond Beach</option></select></label>
     <label>Best time to call<select name="best_time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label>
     <label class="wide">Short note (optional)<textarea name="message" rows="3" maxlength="500" aria-describedby="note-help"></textarea><small id="note-help">Please don’t include medical details. We’ll talk about those on the phone.</small></label>
-    <button class="send" type="submit">Send my request</button>
+    <div class="wide actions"><button class="send" type="submit">Send my request</button>
+    <div class="calls"><a class="call" href="tel:+14074401436">Lake Mary (407) 440-1436</a>
+    <a class="call" href="tel:+13862677274">Ormond Beach (386) 267-7274</a></div></div>
   </form>
     </div>
-  </div>
 </section>
 <style>
 .learn{padding:18px max(5vw,18px) 14px}
