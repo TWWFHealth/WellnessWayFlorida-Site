@@ -117,6 +117,8 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 .callback :is(input,select,textarea):focus-visible{outline:3px solid var(--green);outline-offset:1px;border-color:var(--deep)}
 .callback small{font-weight:400;font-size:16px}
 .callback .trap{display:none}
+.book{margin-top:32px;padding-top:28px;border-top:2px solid #d9dadc}
+.book p a{color:inherit;font-weight:700;white-space:nowrap}
 /* The plain button style above is for the round photo arrows, so this one puts its own shape back. */
 .callback .send{position:static;translate:none;display:block;width:max-content;height:auto;font:700 18px/1.55 Lora,Georgia,serif;border:3px solid #000;border-radius:16px;padding:8px 22px;background:var(--green);color:var(--deep)}
 .callback .send:hover{background:var(--deep);color:var(--white)}
@@ -132,8 +134,8 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
     <div><dt>Chiropractic services</dt><dd>Hands-on adjustments for your spine and joints.</dd></div>
     <div><dt>Holistic health care</dt><dd>Care that looks at your whole body and daily habits, not one symptom at a time.</dd></div>
     <div><dt>Customized lab testing</dt><dd>Tests for things like food allergies, hormones, thyroid, vitamin levels and inflammation. We walk you through the results.</dd></div>
-    <div><dt>Softwave therapy</dt><dd>Sound waves applied to the area being treated, with no surgery or needles. People use it for joint pain, neuropathy, post-surgical healing and similar needs.</dd></div>
-    <div><dt>Pelvic floor and ED: Emsella (available at Ormond Beach)</dt><dd>A chair that uses magnetic pulses to work the pelvic floor muscles while you sit, fully clothed.</dd></div>
+    <div><dt>Softwave therapy</dt><dd>Sound waves applied to the area being treated, with no surgery or needles. People use it for joint pain, neuropathy, post-surgical healing and similar needs. Our Lake Mary clinic also uses it for ED and pelvic floor care (both off-label).</dd></div>
+    <div><dt>Pelvic floor and ED (off-label): Emsella (available at Ormond Beach)</dt><dd>A chair that uses magnetic pulses to work the pelvic floor muscles while you sit, fully clothed.</dd></div>
     <div><dt>Infrared sauna</dt><dd>Gentle, steady heat in a quiet space.</dd></div>
     <div><dt>Natural supplements and nutrition</dt><dd>Vitamins, herbs and guidance on nutrition. Wellness Way supplements are available at the clinic.</dd></div>
   </dl>
@@ -158,6 +160,12 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
     <div class="calls"><a class="call" href="tel:+14074401436">Lake Mary (407) 440-1436</a>
     <a class="call" href="tel:+13862677274">Ormond Beach (386) 267-7274</a></div></div>
   </form>
+      <!-- Online booking. Neo is the clinic's scheduling system, and each clinic has its own link. When Ormond Beach has one, add a second button here. -->
+      <div class="book" id="book">
+        <h2>Schedule your visit</h2>
+        <p>Lake Mary patients can pick a time online. For Ormond Beach, call <a href="tel:+13862677274">(386) 267-7274</a>.</p>
+        <a class="call" href="https://neoplatform.com/d415d289a3b/self-registration" target="_blank" rel="noopener">Book online at Lake Mary</a>
+      </div>
     </div>
 </section>
 <style>
@@ -270,7 +278,7 @@ footer .social a[href]:hover{background:#dfe0e2}
     <summary>Privacy Policy</summary>
     <p>The only personal information this website asks for is what you type into the “Request a call back” form: your name, phone number, clinic, best time to call and an optional note. We use it to call you back. The site has no accounts, payments or ads, and it doesn’t set cookies of its own.</p>
     <p>Outside companies help run it. Cloudflare delivers the pages, Google supplies the maps and our email, and Web3Forms receives the call back form, emails it to us and keeps a copy for a limited time. Like most web services, they receive basic technical details when a page loads, such as your internet address and browser type, and Google may set its own cookies. Their own privacy policies cover what they do with that: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>, <a href="https://policies.google.com/privacy">Google</a> and <a href="https://web3forms.com/privacy">Web3Forms</a>.</p>
-    <p>Links to Facebook, TikTok, Instagram and Google Maps take you to those companies’ sites, which have their own rules.</p>
+    <p>Links to Facebook, TikTok, Instagram, Google Maps and Neo, our online scheduling system, take you to those companies’ sites, which have their own rules.</p>
     <p>If you call or email us, we receive whatever you choose to share. Email and the call back form aren’t the safest way to send private health details, so please call us about those.</p>
     <p>Questions about this policy? Email <a href="mailto:lakemary@thewellnessway.com">lakemary@thewellnessway.com</a> or call either clinic.</p>
     <p>Last updated December 29, 2026</p>
