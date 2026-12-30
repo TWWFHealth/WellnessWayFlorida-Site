@@ -195,8 +195,13 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 footer{margin-top:auto;padding-block:clamp(28px,3.4vw,46px);background:var(--deep);color:var(--white)}
 footer h2{margin:0 0 18px;font:600 clamp(28px,3.4vw,36px)/1.15 Lora,Georgia,serif}
 footer h3{margin:0 0 4px;font:600 24px/1.2 Lora,Georgia,serif}
-.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px clamp(24px,4vw,56px)}
-.place{display:grid;grid-template-rows:auto auto auto auto 1fr;grid-row:span 1;align-content:start}
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 clamp(24px,4vw,56px)}
+/* Both clinics share the same six rows, so their maps line up even when the hours are different lengths. */
+.place{display:grid;grid-template-rows:subgrid;grid-row:span 6;margin-bottom:34px}
+.hours{padding-top:10px}
+footer h4{margin:0 0 4px;font:700 18px/1.4 Lora,Georgia,serif}
+.hours dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:2px 18px}
+.hours dd{margin:0}
 footer address{font-style:normal;font-size:18px}
 footer p{margin:0}
 footer a{display:inline-block;padding-block:8px;color:var(--green);font-weight:700;text-underline-offset:4px}
@@ -205,7 +210,7 @@ footer .map{display:grid;justify-items:center;justify-self:start;align-content:s
 .map svg{width:132px;height:132px;stroke:none}
 /* On the real website a live Google map takes each icon's place, in this frame. */
 .livemap{display:block;width:100%;height:clamp(260px,28vw,360px);margin-top:12px;border:6px solid var(--white)}
-.contact{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center;gap:14px clamp(24px,4vw,56px)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center;gap:14px clamp(24px,4vw,56px)}
 .social{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:18px}
 footer .social a{display:inline-flex;border-radius:16px;align-items:center;gap:10px;padding:9px 18px;background:var(--white);color:#000;text-decoration:none}
 @media(max-width:900px){.contact{align-items:start}.contact>p:first-child{padding-top:2px}.social span{flex:0 0 100%}}
@@ -224,6 +229,14 @@ footer .social a[href]:hover{background:#dfe0e2}
       <address>580 Rinehart Rd, Suite 100<br>Lake Mary, FL 32746</address>
       <p><a href="tel:+14074401436">(407) 440-1436</a></p>
       <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Wellness+Way+-+Lake+Mary+580+Rinehart+Rd+Suite+100+Lake+Mary+FL+32746&amp;destination_place_id=ChIJ69c1bKsN54gRwGhgkMf6TiY">Get directions</a></p>
+      <div class="hours"><h4>Hours</h4>
+        <dl>
+          <dt>Monday</dt><dd>11 am–1 pm, 2–7 pm</dd>
+          <dt>Tuesday</dt><dd>8 am–12 pm, 2–5 pm</dd>
+          <dt>Wednesday</dt><dd>9 am–12 pm, 2–7 pm</dd>
+          <dt>Thursday</dt><dd>8 am–12 pm, 2–5 pm</dd>
+          <dt>Friday</dt><dd>Closed</dd>
+        </dl></div>
       <a class="map" data-name="Lake Mary" data-place="The+Wellness+Way+-+Lake+Mary+580+Rinehart+Rd+Suite+100+Lake+Mary+FL+32746" href="https://www.google.com/maps/search/?api=1&amp;query=The+Wellness+Way+-+Lake+Mary+580+Rinehart+Rd+Suite+100+Lake+Mary+FL+32746&amp;query_place_id=ChIJ69c1bKsN54gRwGhgkMf6TiY">
     <svg viewBox="0 0 120 120" aria-hidden="true">
       <clipPath id="disc-lm"><circle cx="60" cy="60" r="57"/></clipPath>
@@ -247,6 +260,8 @@ footer .social a[href]:hover{background:#dfe0e2}
       <address>725 W Granada Blvd, Suite 8<br>Ormond Beach, FL 32174</address>
       <p><a href="tel:+13862677274">(386) 267-7274</a></p>
       <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Wellness+Way+-+Ormond+Beach+725+W+Granada+Blvd+Suite+8+Ormond+Beach+FL+32174&amp;destination_place_id=ChIJ7RLb0mvd5ogRAdYqw0c5je8">Get directions</a></p>
+      <div class="hours"><h4>Hours</h4>
+        <p>Please call the clinic for hours.</p></div>
       <a class="map" data-name="Ormond Beach" data-place="The+Wellness+Way+-+Ormond+Beach+725+W+Granada+Blvd+Suite+8+Ormond+Beach+FL+32174" href="https://www.google.com/maps/search/?api=1&amp;query=The+Wellness+Way+-+Ormond+Beach+725+W+Granada+Blvd+Suite+8+Ormond+Beach+FL+32174&amp;query_place_id=ChIJ7RLb0mvd5ogRAdYqw0c5je8">
     <svg viewBox="0 0 120 120" aria-hidden="true">
       <clipPath id="disc-ob"><circle cx="60" cy="60" r="57"/></clipPath>
