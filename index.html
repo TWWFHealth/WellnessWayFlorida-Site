@@ -118,10 +118,12 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 .callback small{font-weight:400;font-size:16px}
 .callback .trap{display:none}
 .book{margin-top:32px;padding-top:28px;border-top:2px solid #d9dadc}
+.book .call{background:#45474b;color:var(--white)}
+.book .call:hover{background:var(--green);color:var(--deep)}
 .book p a{color:inherit;font-weight:700;white-space:nowrap}
 /* The plain button style above is for the round photo arrows, so this one puts its own shape back. */
-.callback .send{position:static;translate:none;display:block;width:max-content;height:auto;font:700 18px/1.55 Lora,Georgia,serif;border:3px solid #000;border-radius:16px;padding:8px 22px;background:var(--green);color:var(--deep)}
-.callback .send:hover{background:var(--deep);color:var(--white)}
+.callback .send{position:static;translate:none;display:block;width:max-content;height:auto;font:700 18px/1.55 Lora,Georgia,serif;border:3px solid #000;border-radius:16px;padding:8px 22px;background:#45474b;color:var(--white)}
+.callback .send:hover{background:var(--green);color:var(--deep)}
 /* On a computer the services are on the left and the call back form is on the right. On a phone the form comes after the services. */
 @media(min-width:800px){.offer{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.calls{display:none}}
 @media(max-width:799px){.offer{row-gap:34px}.offer dl div:last-child{padding-bottom:0}}
