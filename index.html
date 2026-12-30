@@ -149,6 +149,44 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
     <img src="images/test-2.jpg" width="1200" height="1200" loading="lazy" alt="We know each person has a unique biochemistry and needs to be tested properly.">
   </div>
 </section>
+<style>
+.callback{background:var(--white);color:var(--deep);padding:clamp(34px,5vw,68px) max(5vw,18px);display:grid;grid-template-columns:minmax(0,1fr);gap:22px clamp(32px,6vw,90px)}
+@media(min-width:800px){.callback{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+.callback h2{margin:0;font:600 clamp(30px,4vw,42px)/1.08 Lora,Georgia,serif}
+.callback p{margin:12px 0 0;font-size:18px;max-width:36ch}
+.callback form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.callback label{display:grid;gap:5px;align-content:start;font-weight:700}
+.callback .wide{grid-column:1/-1}
+.callback input,.callback select,.callback textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid #6b6d71;border-radius:10px;background:var(--white);color:#1b1c1d;font:400 17px/1.4 Lora,Georgia,serif}
+.callback textarea{resize:vertical}
+.callback :is(input,select,textarea):focus-visible{outline:3px solid var(--green);outline-offset:1px;border-color:var(--deep)}
+.callback small{font-weight:400;font-size:16px}
+.callback .trap{display:none}
+/* The plain button style above is for the round photo arrows, so this one puts its own shape back. */
+.callback .send{position:static;translate:none;display:block;width:max-content;height:auto;font:700 18px/1.55 Lora,Georgia,serif;border:3px solid #000;border-radius:16px;padding:8px 22px;background:var(--green);color:var(--deep)}
+.callback .send:hover{background:var(--deep);color:var(--white)}
+</style>
+<!-- Web3Forms emails each note to the clinic, then sends the visitor to the thank-you page. -->
+<section class="callback" id="callback">
+  <div>
+    <h2>Request a call back</h2>
+    <p>Clinic closed, or can’t call right now? Leave your number and we’ll call you back the next business day.</p>
+  </div>
+  <form action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="da3e06d7-cc00-4170-a6a4-a84dd06593d7">
+    <input type="hidden" name="subject" value="New contact request">
+    <input type="hidden" name="from_name" value="Wellness Way Website">
+    <input type="hidden" name="redirect" value="https://thewellnesswayflorida.com/thank-you">
+    <!-- Hidden from people. Spam robots tick it, and Web3Forms drops their notes. -->
+    <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+    <label>Phone number<input type="tel" name="phone" autocomplete="tel" required maxlength="30"></label>
+    <label>Which clinic?<select name="clinic" required><option value="">Choose one</option><option>Lake Mary</option><option>Ormond Beach</option></select></label>
+    <label>Best time to call<select name="best_time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label>
+    <label class="wide">Short note (optional)<textarea name="message" rows="3" maxlength="500" aria-describedby="note-help"></textarea><small id="note-help">Please don’t include medical details. We’ll talk about those on the phone.</small></label>
+    <button class="send" type="submit">Send my request</button>
+  </form>
+</section>
 </main>
 
 <style>
@@ -237,10 +275,10 @@ footer .social a[href]:hover{background:#dfe0e2}
   </div>
   <details class="privacy" id="privacy">
     <summary>Privacy Policy</summary>
-    <p>This website doesn’t ask you for any personal information. It has no forms, accounts, payments or ads, and it doesn’t set cookies of its own.</p>
-    <p>Two outside companies help run it. Cloudflare delivers the pages, and Google supplies the maps. Like most web services, they receive basic technical details when a page loads, such as your internet address and browser type, and Google may set its own cookies. Their own privacy policies cover what they do with that: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and <a href="https://policies.google.com/privacy">Google</a>.</p>
+    <p>The only personal information this website asks for is what you type into the “Request a call back” form: your name, phone number, clinic, best time to call and an optional note. We use it to call you back. The site has no accounts, payments or ads, and it doesn’t set cookies of its own.</p>
+    <p>Outside companies help run it. Cloudflare delivers the pages, Google supplies the maps and our email, and Web3Forms receives the call back form, emails it to us and keeps a copy for a limited time. Like most web services, they receive basic technical details when a page loads, such as your internet address and browser type, and Google may set its own cookies. Their own privacy policies cover what they do with that: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>, <a href="https://policies.google.com/privacy">Google</a> and <a href="https://web3forms.com/privacy">Web3Forms</a>.</p>
     <p>Links to Facebook, TikTok and Google Maps take you to those companies’ sites, which have their own rules.</p>
-    <p>If you call or email us, we receive whatever you choose to share. Email isn’t the safest way to send private health details, so please call us about those.</p>
+    <p>If you call or email us, we receive whatever you choose to share. Email and the call back form aren’t the safest way to send private health details, so please call us about those.</p>
     <p>Questions about this policy? Email <a href="mailto:lakemary@thewellnessway.com">lakemary@thewellnessway.com</a> or call either clinic.</p>
     <p>Last updated December 29, 2026</p>
   </details>
