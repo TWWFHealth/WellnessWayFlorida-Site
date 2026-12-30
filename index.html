@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The Wellness Way Florida</title>
-<meta name="claude:search" content="A one-page website for The Wellness Way Florida, shown while the full site is being built. It lists six services, explains lab testing and gives the addresses and phone numbers of two clinics, with directions, email, and Facebook and TikTok links. Visitors flip through a row of clinic photos with arrows, a swipe or the keyboard. Wall gray, white and green, with the puzzle-piece logo. Also called a landing page, placeholder or coming-soon page.">
+<meta name="claude:search" content="A one-page website for The Wellness Way Florida, shown while the full site is being built. It lists six services, explains lab testing and gives the addresses and phone numbers of two clinics, with directions, email, and Facebook, TikTok and Instagram buttons. Visitors flip through a row of clinic photos with arrows, a swipe or the keyboard. Wall gray, white and green, with the puzzle-piece logo. Also called a landing page, placeholder or coming-soon page.">
 <meta name="description" content="Chiropractic services, holistic health care, lab testing and natural supplements in Lake Mary and Ormond Beach, Florida.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
@@ -154,7 +154,7 @@ footer .map{display:grid;justify-items:center;justify-self:start;align-content:s
 .social{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:18px}
 footer .social a{display:inline-flex;border-radius:16px;align-items:center;gap:10px;padding:9px 18px;background:var(--white);color:#000;text-decoration:none}
 @media(max-width:900px){.contact{align-items:start}.contact>p:first-child{padding-top:2px}.social span{flex:0 0 100%}}
-footer .social a:hover{background:#dfe0e2}
+footer .social a[href]:hover{background:#dfe0e2}
 .privacy{margin-top:26px;border-top:1px solid #5b5d61;padding-top:14px}
 .privacy summary{width:max-content;padding:6px 0;font-weight:700;cursor:pointer}
 .privacy summary:focus-visible{outline:3px solid var(--white);outline-offset:3px}
@@ -216,6 +216,8 @@ footer .social a:hover{background:#dfe0e2}
   <p class="social"><span>Follow us</span>
     <a href="https://www.facebook.com/profile.php?id=100086223614656"><img src="images/icon-facebook.svg" width="22" height="22" alt="">Facebook</a>
     <a href="https://www.tiktok.com/@twwlakemary"><img src="images/icon-tiktok.svg" width="22" height="22" alt="">TikTok</a>
+    <!-- Instagram has no link yet. When the address is known, add href="..." to this tag. -->
+    <a><img src="images/icon-instagram.svg" width="22" height="22" alt="">Instagram</a>
   </p>
   </div>
   <details class="privacy" id="privacy">
