@@ -19,14 +19,27 @@ header,.intro,footer{padding-inline:max(5vw,18px)}
 <body>
 
 <style>
-header{background:var(--white);padding-block:16px}
-header img{display:block;width:min(230px,56vw);height:auto}
+header{background:var(--white);padding-block:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+header .logo{display:block;width:min(230px,46vw);height:auto}
+.follow{display:flex;flex:none;margin-right:-8px}
+.follow a{display:grid;place-items:center;width:44px;height:44px;border-radius:12px}
+.follow a[href]:hover{background:#eceded}
+.follow a:focus-visible{outline:3px solid var(--deep)}
+@media(max-width:400px){.follow a{width:40px}}
 .intro{padding-block:clamp(26px,4vw,48px) clamp(22px,3vw,36px)}
 h1{margin:0;font:600 clamp(34px,5.4vw,52px)/1.06 Lora,Georgia,serif;text-wrap:balance}
 @media(min-width:561px){h1{font-size:min(4.9vw,52px);white-space:nowrap}}
 .intro p{margin:14px 0 0;max-width:72ch;font-size:18px}
 </style>
-<header><img src="images/logo.jpg" width="650" height="248" alt="The Wellness Way"></header>
+<header>
+  <img class="logo" src="images/logo.jpg" width="650" height="248" alt="The Wellness Way">
+  <nav class="follow" aria-label="Follow us">
+    <a href="https://www.facebook.com/profile.php?id=100086223614656" aria-label="Facebook"><img src="images/icon-facebook.svg" width="28" height="28" alt="Facebook"></a>
+    <a href="https://www.tiktok.com/@twwlakemary" aria-label="TikTok"><img src="images/icon-tiktok.svg" width="28" height="28" alt="TikTok"></a>
+    <!-- Instagram has no link yet. When the address is known, add href="..." to this tag. -->
+    <a aria-label="Instagram"><img src="images/icon-instagram.svg" width="28" height="28" alt="Instagram"></a>
+  </nav>
+</header>
 <main>
 <div class="intro">
   <h1>Welcome to The Wellness Way Florida</h1>
