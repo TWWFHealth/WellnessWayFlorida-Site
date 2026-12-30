@@ -118,9 +118,8 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 .callback small{font-weight:400;font-size:16px}
 .callback .trap{display:none}
 .book{margin-top:32px;padding-top:28px;border-top:2px solid #d9dadc}
-.book .call{margin-top:16px;background:#45474b;color:var(--white)}
+.book .call{margin:16px 10px 0 0;background:#45474b;color:var(--white)}
 .book .call:hover{background:var(--green);color:var(--deep)}
-.book p a{color:inherit;font-weight:700;white-space:nowrap}
 /* The plain button style above is for the round photo arrows, so this one puts its own shape back. */
 .callback .send{position:static;translate:none;display:block;width:max-content;height:auto;font:700 18px/1.55 Lora,Georgia,serif;border:3px solid #000;border-radius:16px;padding:8px 22px;background:#45474b;color:var(--white)}
 .callback .send:hover{background:var(--green);color:var(--deep)}
@@ -162,11 +161,11 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
     <div class="calls"><a class="call" href="tel:+14074401436">Lake Mary (407) 440-1436</a>
     <a class="call" href="tel:+13862677274">Ormond Beach (386) 267-7274</a></div></div>
   </form>
-      <!-- Online booking. Neo is the clinic's scheduling system, and each clinic has its own link. When Ormond Beach has one, add a second button here. -->
+      <!-- Online booking. Neo is the clinic's scheduling system, and each clinic has its own link. -->
       <div class="book" id="book">
         <h2>Schedule your visit</h2>
         <a class="call" href="https://neoplatform.com/d415d289a3b/self-registration" target="_blank" rel="noopener">Book online at Lake Mary</a>
-        <p>For Ormond Beach, call <a href="tel:+13862677274">(386) 267-7274</a>.</p>
+        <a class="call" href="https://neoplatform.com/e0cf7d48cdc/self-registration" target="_blank" rel="noopener">Book online at Ormond Beach</a>
       </div>
     </div>
 </section>
