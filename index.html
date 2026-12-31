@@ -129,9 +129,10 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 .book .call:hover{background:var(--green);color:#000}
 /* The doctor buttons are outlined, so they look different from the solid buttons for contacting or booking. */
 .book h2{font-size:30px!important}
-/* The two booking buttons are both as wide as the longer one. */
-#book{display:grid;grid-template-columns:minmax(0,max-content)}
-#book .call{width:auto;margin-right:0;text-align:center}
+/* The two booking buttons are both as wide as the longer one, and so are the two WhatsApp buttons. */
+#book,#whatsapp div{display:grid;grid-template-columns:minmax(0,max-content);align-content:start}
+#book .call,#whatsapp .call{width:auto;margin-right:0;text-align:center}
+#whatsapp .call{display:flex;align-items:center;gap:10px}
 @media(min-width:1280px),(min-width:600px) and (max-width:799px){
   .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px;padding-top:28px;border-top:2px solid #ddddde}
   .duo .book{margin:0;padding:0;border:0}
@@ -189,10 +190,13 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
         <a class="call" href="https://neoplatform.com/d415d289a3b/self-registration" target="_blank" rel="noopener">Book online at Lake Mary</a>
         <a class="call" href="https://neoplatform.com/e0cf7d48cdc/self-registration" target="_blank" rel="noopener">Book online at Ormond Beach</a>
       </div>
-      <!-- WhatsApp opens a chat with the Lake Mary cell phone, (689) 231-0073. -->
+      <!-- Each button opens a WhatsApp chat with that clinic's cell phone: Lake Mary (689) 231-0073, Ormond Beach (407) 839-3417. -->
       <div class="book" id="whatsapp">
         <h2>Message the front desk</h2>
-        <a class="call" href="https://wa.me/16892310073" target="_blank" rel="noopener">WhatsApp Lake Mary</a>
+        <div>
+        <a class="call" href="https://wa.me/16892310073" target="_blank" rel="noopener" aria-label="WhatsApp, Lake Mary"><img src="images/icon-whatsapp.svg" width="24" height="24" alt="">Lake Mary</a>
+        <a class="call" href="https://wa.me/14078393417" target="_blank" rel="noopener" aria-label="WhatsApp, Ormond Beach"><img src="images/icon-whatsapp.svg" width="24" height="24" alt="">Ormond Beach</a>
+        </div>
         <p style="margin:10px 0 0;font-size:16px">Please don’t send medical information here.</p>
       </div>
       </div>
