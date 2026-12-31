@@ -217,6 +217,13 @@ footer h3{margin:0 0 4px;font:600 24px/1.2 Lato,Arial,sans-serif}
 footer h4{margin:0 0 4px;font:700 18px/1.4 Lato,Arial,sans-serif}
 .hours dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:2px 18px}
 .hours dd{margin:0}
+/* Where each clinic has the width for it, the hours sit to the right of the address and the map runs underneath both. */
+@media(min-width:1240px),(min-width:600px) and (max-width:690px){
+  .place{grid-row:span 5;grid-template-columns:max-content minmax(0,1fr);column-gap:clamp(28px,3vw,56px)}
+  .place>*{grid-column:1}
+  .place>.hours{grid-column:2;grid-row:2/5;padding-top:0}
+  .place>h3,.place>:last-child{grid-column:1/-1}
+}
 footer address{font-style:normal;font-size:18px}
 footer p{margin:0}
 footer a{display:inline-block;padding-block:8px;color:var(--white);font-weight:700;text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:4px}
@@ -246,7 +253,6 @@ footer .disclaimer{margin-top:26px}
       <h3>Lake Mary</h3>
       <address>580 Rinehart Rd, Suite 100<br>Lake Mary, FL 32746</address>
       <p><a href="tel:+14074401436">(407) 440-1436</a></p>
-      <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Wellness+Way+-+Lake+Mary+580+Rinehart+Rd+Suite+100+Lake+Mary+FL+32746&amp;destination_place_id=ChIJ69c1bKsN54gRwGhgkMf6TiY">Get directions</a></p>
       <div class="hours"><h4>Hours</h4>
         <dl>
           <dt>Monday</dt><dd>11 am–1 pm, 2–7 pm</dd>
@@ -255,6 +261,7 @@ footer .disclaimer{margin-top:26px}
           <dt>Thursday</dt><dd>8 am–12 pm, 2–5 pm</dd>
           <dt>Friday</dt><dd>Closed</dd>
         </dl></div>
+      <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Wellness+Way+-+Lake+Mary+580+Rinehart+Rd+Suite+100+Lake+Mary+FL+32746&amp;destination_place_id=ChIJ69c1bKsN54gRwGhgkMf6TiY">Get directions</a></p>
       <a class="map" data-name="Lake Mary" data-place="The+Wellness+Way+-+Lake+Mary+580+Rinehart+Rd+Suite+100+Lake+Mary+FL+32746" href="https://www.google.com/maps/search/?api=1&amp;query=The+Wellness+Way+-+Lake+Mary+580+Rinehart+Rd+Suite+100+Lake+Mary+FL+32746&amp;query_place_id=ChIJ69c1bKsN54gRwGhgkMf6TiY">
     <svg viewBox="0 0 120 120" aria-hidden="true">
       <clipPath id="disc-lm"><circle cx="60" cy="60" r="57"/></clipPath>
@@ -277,7 +284,6 @@ footer .disclaimer{margin-top:26px}
       <h3>Ormond Beach</h3>
       <address>725 W Granada Blvd, Suite 8<br>Ormond Beach, FL 32174</address>
       <p><a href="tel:+13862677274">(386) 267-7274</a></p>
-      <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Wellness+Way+-+Ormond+Beach+725+W+Granada+Blvd+Suite+8+Ormond+Beach+FL+32174&amp;destination_place_id=ChIJ7RLb0mvd5ogRAdYqw0c5je8">Get directions</a></p>
       <div class="hours"><h4>Hours</h4>
         <dl>
           <dt>Monday</dt><dd>9 am–12 pm, 2–6 pm</dd>
@@ -286,6 +292,7 @@ footer .disclaimer{margin-top:26px}
           <dt>Thursday</dt><dd>9 am–12 pm, 2–6 pm</dd>
           <dt>Friday</dt><dd>9 am–12 pm</dd>
         </dl></div>
+      <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Wellness+Way+-+Ormond+Beach+725+W+Granada+Blvd+Suite+8+Ormond+Beach+FL+32174&amp;destination_place_id=ChIJ7RLb0mvd5ogRAdYqw0c5je8">Get directions</a></p>
       <a class="map" data-name="Ormond Beach" data-place="The+Wellness+Way+-+Ormond+Beach+725+W+Granada+Blvd+Suite+8+Ormond+Beach+FL+32174" href="https://www.google.com/maps/search/?api=1&amp;query=The+Wellness+Way+-+Ormond+Beach+725+W+Granada+Blvd+Suite+8+Ormond+Beach+FL+32174&amp;query_place_id=ChIJ7RLb0mvd5ogRAdYqw0c5je8">
     <svg viewBox="0 0 120 120" aria-hidden="true">
       <clipPath id="disc-ob"><circle cx="60" cy="60" r="57"/></clipPath>
