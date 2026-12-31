@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The Wellness Way Florida</title>
-<meta name="claude:search" content="A one-page website for The Wellness Way Florida, shown while the full site is being built. It lists seven services, explains lab testing and gives the addresses and phone numbers of two clinics, with a request a call back form, directions, email, and Facebook, TikTok and Instagram buttons. Visitors flip through a row of clinic photos with arrows, a swipe or the keyboard. Light gray, white and green, with the puzzle-piece logo. Also called a landing page, placeholder or coming-soon page.">
+<meta name="claude:search" content="A one-page website for The Wellness Way Florida, shown while the full site is being built. It lists seven services, explains lab testing and gives the addresses and phone numbers of two clinics, with a request a call back form, directions, email, and Facebook, TikTok, Instagram and YouTube buttons. Visitors flip through a row of clinic photos with arrows, a swipe or the keyboard. Light gray, white and green, with the puzzle-piece logo. Also called a landing page, placeholder or coming-soon page.">
 <meta name="description" content="Chiropractic services, holistic health care, lab testing and natural supplements in Lake Mary and Ormond Beach, Florida.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
@@ -16,8 +16,9 @@ header,.intro,footer{padding-inline:max(5vw,18px)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* Headings use Bebas Neue, the free relative of the brand's Bebas Neue Pro. Regular text stays in Lora. */
 @font-face{font-family:"Bebas Neue";src:url(fonts/bebas-neue-latin-400-normal.woff2) format("woff2");font-display:swap}
-body h1,body h2,body h3,body h4,body .offer dt,body .offer dt small{font-family:"Bebas Neue",Arial,sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.01em}
+body h1,body h2,body h3,body h4,body .offer dt{font-family:"Bebas Neue",Arial,sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.01em}
 body h1{font-size:clamp(37px,4.7vw,52px)!important}body h2{font-size:clamp(33px,3.6vw,40px)!important}body h3{font-size:30px!important}body h4{font-size:22px!important}body .offer dt{font-size:29px!important}
+body .offer dt small{font-family:Lora,Georgia,serif;text-transform:none;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -41,6 +42,7 @@ h1{margin:0;font:600 clamp(34px,5.4vw,52px)/1.06 Lora,Georgia,serif;text-wrap:ba
     <a href="https://www.facebook.com/profile.php?id=100086223614656" aria-label="Facebook"><img src="images/icon-facebook.svg" width="28" height="28" alt="Facebook"></a>
     <a href="https://www.tiktok.com/@thewellnessway.lakemary" aria-label="TikTok"><img src="images/icon-tiktok.svg" width="28" height="28" alt="TikTok"></a>
     <a href="https://www.instagram.com/thewellnessway.lakemary" aria-label="Instagram"><img src="images/icon-instagram.svg" width="28" height="28" alt="Instagram"></a>
+    <a href="https://www.youtube.com/@Dr.LeslieLiveActive/shorts" aria-label="YouTube"><img src="images/icon-youtube.png" width="28" height="28" alt="YouTube"></a>
   </nav>
 </header>
 <main>
@@ -216,7 +218,8 @@ footer .map{display:grid;justify-items:center;justify-self:start;align-content:s
 .map svg{width:132px;height:132px;stroke:none}
 /* On the real website a live Google map takes each icon's place, in this frame. */
 .livemap{display:block;width:100%;height:clamp(260px,28vw,360px);margin-top:12px;border:6px solid var(--white)}
-.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center;gap:14px clamp(24px,4vw,56px)}
+/* Email on one line, then all the social buttons on one line under it, both starting at the left edge. */
+.contact{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .social{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:18px}
 footer .social a{display:inline-flex;border-radius:16px;align-items:center;gap:10px;padding:9px 18px;background:var(--white);color:#000;text-decoration:none}
 @media(max-width:900px){.contact{align-items:start}.contact>p:first-child{padding-top:2px}.social span{flex:0 0 100%}}
@@ -300,6 +303,7 @@ footer .disclaimer{margin-top:26px}
     <a href="https://www.facebook.com/profile.php?id=100086223614656"><img src="images/icon-facebook.svg" width="22" height="22" alt="">Facebook</a>
     <a href="https://www.tiktok.com/@thewellnessway.lakemary"><img src="images/icon-tiktok.svg" width="22" height="22" alt="">TikTok</a>
     <a href="https://www.instagram.com/thewellnessway.lakemary"><img src="images/icon-instagram.svg" width="22" height="22" alt="">Instagram</a>
+    <a href="https://www.youtube.com/@Dr.LeslieLiveActive/shorts"><img src="images/icon-youtube.png" width="22" height="22" alt="">YouTube</a>
   </p>
   </div>
   <p class="disclaimer">The information on this website is for informational purposes only. No medical advice is given.</p>
@@ -307,7 +311,7 @@ footer .disclaimer{margin-top:26px}
     <summary>Privacy Policy</summary>
     <p>The only personal information this website asks for is what you type into the “Request a call back” form: your name, phone number, clinic, best time to call and an optional note. We use it to call you back. The site has no accounts, payments or ads, and it doesn’t set cookies of its own.</p>
     <p>Outside companies help run it. Cloudflare delivers the pages, Google supplies the maps and our email, and Web3Forms receives the call back form, emails it to us and keeps a copy for a limited time. Like most web services, they receive basic technical details when a page loads, such as your internet address and browser type, and Google may set its own cookies. Their own privacy policies cover what they do with that: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>, <a href="https://policies.google.com/privacy">Google</a> and <a href="https://web3forms.com/privacy">Web3Forms</a>.</p>
-    <p>Links to Facebook, TikTok, Instagram, Google Maps and Neo, our online scheduling system, take you to those companies’ sites, which have their own rules.</p>
+    <p>Links to Facebook, TikTok, Instagram, YouTube, Google Maps and Neo, our online scheduling system, take you to those companies’ sites, which have their own rules.</p>
     <p>If you call or email us, we receive whatever you choose to share. Email and the call back form aren’t the safest way to send private health details, so please call us about those.</p>
     <p>Questions about this policy? Email <a href="mailto:lakemary@thewellnessway.com">lakemary@thewellnessway.com</a> or call either clinic.</p>
     <p>Last updated December 29, 2026</p>
