@@ -212,6 +212,10 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 .learn{padding:18px max(5vw,18px) 14px}
 .learn h2{margin:0;font:600 clamp(30px,4vw,42px)/1.08 Lato,Arial,sans-serif}
 .learn p{margin:10px 0 0;font-size:18px;max-width:78ch}
+.learn .empower{margin-top:28px;font:400 30px/1.12 "Bebas Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+@media(min-width:900px){.learn .empower{text-wrap:balance}}
+.learn .pieces{display:flex;align-items:center;gap:12px;margin-top:24px;font-size:20px;font-weight:700}
+.learn .pieces svg{flex:none;width:44px;height:44px;stroke:var(--green);stroke-width:2}
 /* The two halves make one picture, so there is no gap between them. */
 .pair{display:grid;grid-template-columns:1fr 1fr;width:min(100% - 40px,700px);margin:0 auto 14px;padding:8px;background:var(--green)}
 .pair img{display:block;width:100%;height:auto}
@@ -223,6 +227,8 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
   <div class="learn">
     <h2>We don’t guess<br>We test</h2>
     <p>Always tired? Stomach trouble, headaches, skin flare-ups or achy joints? Lab testing can look into food allergies, hormones, thyroid, vitamin levels and inflammatory response. Call the clinic nearest you to talk about your health restoration.</p>
+    <p class="empower">We empower our patients on their health journey</p>
+    <p class="pieces"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg>Putting the pieces together</p>
   </div>
   <div class="pair">
     <img src="images/test-1.jpg" width="1200" height="1200" loading="lazy" alt="You won’t know which foods cause inflammation for you unless you test. One of the simplest tests is a food allergy test, a simple blood test. We use a laboratory like ImmunoLabs, which provides a thorough presentation of results.">
