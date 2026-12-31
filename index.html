@@ -127,6 +127,18 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 .book{margin-top:32px;padding-top:28px;border-top:2px solid #ddddde}
 .book .call{margin:16px 10px 0 0;background:var(--deep);color:var(--white)}
 .book .call:hover{background:var(--green);color:#000}
+/* The doctor buttons are outlined, so they look different from the solid buttons for contacting or booking. */
+.book h2{font-size:30px!important}
+/* The two booking buttons are both as wide as the longer one. */
+#book{display:grid;grid-template-columns:minmax(0,max-content)}
+#book .call{width:auto;margin-right:0;text-align:center}
+@media(min-width:1280px),(min-width:600px) and (max-width:799px){
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px;padding-top:28px;border-top:2px solid #ddddde}
+  .duo .book{margin:0;padding:0;border:0}
+  .duo .call{display:block;width:max-content;max-width:100%;margin-right:0;padding-inline:clamp(10px,calc(10px + (100vw - 1290px)*.1),16px)}
+}
+#doctors .call{background:var(--white);color:var(--deep);border-color:var(--green)}
+#doctors .call:hover{background:var(--green);color:#000}
 /* The plain button style above is for the round photo arrows, so this one puts its own shape back. */
 .callback .send{position:static;translate:none;display:block;width:max-content;height:auto;font:700 18px/1.55 Lato,Arial,sans-serif;border:3px solid #000;border-radius:16px;padding:8px 22px;background:var(--deep);color:var(--white)}
 .callback .send:hover{background:var(--green);color:#000}
@@ -169,13 +181,22 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
     <div class="calls"><a class="call" href="tel:+14074401436">Lake Mary (407) 440-1436</a>
     <a class="call" href="tel:+13862677274">Ormond Beach (386) 267-7274</a></div></div>
   </form>
+      <!-- Booking and WhatsApp sit side by side where there is room. -->
+      <div class="duo">
       <!-- Online booking. Neo is the clinic's scheduling system, and each clinic has its own link. -->
       <div class="book" id="book">
         <h2>Schedule your visit</h2>
         <a class="call" href="https://neoplatform.com/d415d289a3b/self-registration" target="_blank" rel="noopener">Book online at Lake Mary</a>
         <a class="call" href="https://neoplatform.com/e0cf7d48cdc/self-registration" target="_blank" rel="noopener">Book online at Ormond Beach</a>
       </div>
-      <!-- Doctor bios, one button per clinic. For now these open each clinic's team on the main Wellness Way site. Later they will open this site's own bio page. -->
+      <!-- WhatsApp opens a chat with the Lake Mary cell phone, (689) 231-0073. -->
+      <div class="book" id="whatsapp">
+        <h2>Message the front desk</h2>
+        <a class="call" href="https://wa.me/16892310073" target="_blank" rel="noopener">WhatsApp Lake Mary</a>
+        <p style="margin:10px 0 0;font-size:16px">Please don’t send medical information here.</p>
+      </div>
+      </div>
+      <!-- Doctor bios, one button per clinic. They open each clinic's team on the main Wellness Way site. -->
       <div class="book" id="doctors">
         <h2>Meet our doctors</h2>
         <a class="call" href="https://www.thewellnessway.com/clinics/fl/lake-mary/wellness-center/#:~:text=Meet%20Our%20Team" target="_blank" rel="noopener">Lake Mary doctors</a>
@@ -336,10 +357,10 @@ footer .disclaimer{margin-top:26px}
     <summary>Privacy Policy</summary>
     <p>The only personal information this website asks for is what you type into the “Request a call back” form: your name, phone number, clinic, best time to call and an optional note. We use it to call you back. The site has no accounts, payments or ads, and it doesn’t set cookies of its own.</p>
     <p>Outside companies help run it. Cloudflare delivers the pages, Google supplies the maps and our email, and Web3Forms receives the call back form, emails it to us and keeps a copy for a limited time. Like most web services, they receive basic technical details when a page loads, such as your internet address and browser type, and Google may set its own cookies. Their own privacy policies cover what they do with that: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>, <a href="https://policies.google.com/privacy">Google</a> and <a href="https://web3forms.com/privacy">Web3Forms</a>.</p>
-    <p>Links to Facebook, TikTok, Instagram, YouTube, Google Maps and Neo, our online scheduling system, take you to those companies’ sites, which have their own rules.</p>
+    <p>Links to Facebook, TikTok, Instagram, YouTube, WhatsApp, Google Maps and Neo, our online scheduling system, take you to those companies’ sites, which have their own rules.</p>
     <p>If you call or email us, we receive whatever you choose to share. Email and the call back form aren’t the safest way to send private health details, so please call us about those.</p>
     <p>Questions about this policy? Email <a href="mailto:lakemary@thewellnessway.com">lakemary@thewellnessway.com</a> or call either clinic.</p>
-    <p>Last updated December 29, 2026</p>
+    <p>Last updated December 30, 2026</p>
   </details>
 </footer>
 
@@ -356,11 +377,11 @@ if (/(thewellnesswayflorida\.com|\.workers\.dev)$/.test(location.hostname)) {
   }
 }
 for (const strip of document.querySelectorAll('.strip')) {
-  const row = strip.querySelector('.photos');
-  // One step is one full view plus the gap. Past the last view it starts again.
+  const row = strip.querySelector('.photos, .cards');
+  // Photos move one full view at a time, and patient stories move one box at a time. Past the last one it starts again.
   const go = dir => {
     const css = getComputedStyle(row);
-    const step = row.clientWidth - parseFloat(css.paddingLeft) * 2 + parseFloat(css.columnGap);
+    const step = (row.matches('.cards') ? row.firstElementChild.offsetWidth : row.clientWidth - parseFloat(css.paddingLeft) * 2) + parseFloat(css.columnGap);
     const views = Math.round((row.scrollWidth - row.clientWidth) / step) + 1;
     const next = (Math.round(row.scrollLeft / step) + dir + views) % views;
     row.scrollTo({ left: next * step });
