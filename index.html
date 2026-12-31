@@ -225,9 +225,10 @@ footer .map{display:grid;justify-items:center;justify-self:start;align-content:s
 .map svg{width:132px;height:132px;stroke:none}
 /* On the real website a live Google map takes each icon's place, in this frame. */
 .livemap{display:block;width:100%;height:clamp(260px,28vw,360px);margin-top:12px;border:6px solid var(--white)}
-/* Email on one line, then all the social buttons on one line under it, both starting at the left edge. */
+/* Email on one line, then one line of social buttons for each clinic under it, all starting at the left edge. */
 .contact{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .social{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:18px}
+.social span{flex:0 0 192px;font-weight:700}
 footer .social a{display:inline-flex;border-radius:16px;align-items:center;gap:10px;padding:9px 18px;background:var(--white);color:#000;text-decoration:none}
 @media(max-width:900px){.contact{align-items:start}.contact>p:first-child{padding-top:2px}.social span{flex:0 0 100%}}
 footer .social a[href]:hover{background:#dfe0e2}
@@ -306,11 +307,18 @@ footer .disclaimer{margin-top:26px}
   </div>
   <div class="contact">
     <p>Email <a href="mailto:lakemary@thewellnessway.com">lakemary@thewellnessway.com</a></p>
-  <p class="social"><span>Follow us</span>
-    <a href="https://www.facebook.com/profile.php?id=100086223614656"><img src="images/icon-facebook.svg" width="22" height="22" alt="">Facebook</a>
-    <a href="https://www.tiktok.com/@thewellnessway.lakemary"><img src="images/icon-tiktok.svg" width="22" height="22" alt="">TikTok</a>
-    <a href="https://www.instagram.com/thewellnessway.lakemary"><img src="images/icon-instagram.svg" width="22" height="22" alt="">Instagram</a>
-    <a href="https://www.youtube.com/@Dr.LeslieLiveActive/shorts"><img src="images/icon-youtube.png" width="22" height="22" alt="">YouTube</a>
+  <!-- One row of buttons per clinic. YouTube is Dr. Leslie's own channel, and she works at both. -->
+  <p class="social"><span>Follow Lake Mary</span>
+    <a href="https://www.facebook.com/profile.php?id=100086223614656" aria-label="Facebook, Lake Mary"><img src="images/icon-facebook.svg" width="22" height="22" alt="">Facebook</a>
+    <a href="https://www.tiktok.com/@thewellnessway.lakemary" aria-label="TikTok, Lake Mary"><img src="images/icon-tiktok.svg" width="22" height="22" alt="">TikTok</a>
+    <a href="https://www.instagram.com/thewellnessway.lakemary" aria-label="Instagram, Lake Mary"><img src="images/icon-instagram.svg" width="22" height="22" alt="">Instagram</a>
+    <a href="https://www.youtube.com/@Dr.LeslieLiveActive/shorts" aria-label="YouTube, Lake Mary"><img src="images/icon-youtube.png" width="22" height="22" alt="">YouTube</a>
+  </p>
+  <p class="social"><span>Follow Ormond Beach</span>
+    <a href="https://www.facebook.com/profile.php?id=61572740673340" aria-label="Facebook, Ormond Beach"><img src="images/icon-facebook.svg" width="22" height="22" alt="">Facebook</a>
+    <a href="https://www.tiktok.com/@thewellnessway.ormond" aria-label="TikTok, Ormond Beach"><img src="images/icon-tiktok.svg" width="22" height="22" alt="">TikTok</a>
+    <a href="https://www.instagram.com/thewellnessway.ormondbeach/" aria-label="Instagram, Ormond Beach"><img src="images/icon-instagram.svg" width="22" height="22" alt="">Instagram</a>
+    <a href="https://www.youtube.com/@Dr.LeslieLiveActive/shorts" aria-label="YouTube, Ormond Beach"><img src="images/icon-youtube.png" width="22" height="22" alt="">YouTube</a>
   </p>
   </div>
   <p class="disclaimer">The information on this website is for informational purposes only. No medical advice is given.</p>
